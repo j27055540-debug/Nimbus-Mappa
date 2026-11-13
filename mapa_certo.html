@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    <link rel="stylesheet" href="estilo.css">
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_414006300f0d36585948ac91e43c8494 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+        
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-primary bg-success fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="index.html">Home</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Alternar navegação">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="mapa_certo.html">Mapa</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="sobre.html">Sobre</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contato.html">Contato</a>
+        </li>
+      </ul>
+    </div>0
+  </div>
+</nav>
+    
+<div style="
+    position: fixed;
+    bottom: 30px; left: 30px; z-index: 9999;
+    background-color: white; padding: 10px 14px;
+    border: 2px solid #444; border-radius: 6px;
+    font-size: 13px; font-family: Arial, sans-serif;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+">
+    <b>Previsão Total: 22.3 mm</b><br>
+    <i style="background:#ffffff; border:1px solid #999; width:12px; height:12px; display:inline-block;"></i> Sem Chuva (0mm)<br>
+    <i style="background:#73afde; width:12px; height:12px; display:inline-block;"></i> Chuvisco (&lt;10mm)<br>
+    <i style="background:#2a75b3; width:12px; height:12px; display:inline-block;"></i> Chuva Moderada<br>
+    <i style="background:#093b70; width:12px; height:12px; display:inline-block;"></i> Chuva Forte<br>
+    <i style="background:#6a1b9a; width:12px; height:12px; display:inline-block;"></i> Tempestade (&gt;75mm)
+</div>
+    
+<div style="
+    position: fixed;
+    top: 20px; right: 20px; z-index: 9999;
+    background-color: white; padding: 12px 16px;
+    border: 2px solid #444; border-radius: 6px;
+    font-size: 13px; font-family: Arial, sans-serif;
+    max-width: 340px;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+">
+    <b>Diagnóstico Agrícola — Botucatu/SP</b><br><br>
+    <div style='margin-bottom:4px;'>⚠️ Solo tendendo a encharcado (0.36 m³/m³) — risco de compactação/erosão.</div><div style='margin-bottom:4px;'>✅ Janela favorável para plantio (chuva prevista: 22.3 mm).</div><div style='margin-bottom:4px;'>✅ Período com chuva regular — bom momento para aplicar corretivo de pH (calagem).</div><div style='margin-bottom:4px;'>⚠️ Evitar aplicação de fitossanitários nos dias: 18/09, 19/09, 21/09, 22/09, 23/09, 24/09 (vento acima de 15 km/h — risco de deriva).</div><div style='margin-bottom:4px;'>✅ Evapotranspiração moderada (3.5 mm/dia).</div><div style='margin-bottom:4px;'>⚠️ Chuva acumulada alta (22.3 mm) — evitar preparo de solo, risco de erosão/perda de solo.</div><div style='margin-bottom:4px;'>✅ Sem chuva prevista para o dia da colheita (2026-09-05).</div>
+</div>
+    
+            <div class="folium-map" id="map_414006300f0d36585948ac91e43c8494" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_414006300f0d36585948ac91e43c8494 = L.map(
+                "map_414006300f0d36585948ac91e43c8494",
+                {
+                    center: [-22.89, -48.44],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_414006300f0d36585948ac91e43c8494);
+
+            
+
+        
+    
+            var tile_layer_ea3749bc3b33beba88a50375f9c0f2b6 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_ea3749bc3b33beba88a50375f9c0f2b6.addTo(map_414006300f0d36585948ac91e43c8494);
+        
+    
+            var marker_7c10cc4b5f557abcf29fec168b6f9f0a = L.marker(
+                [-22.89, -48.44],
+                {
+}
+            ).addTo(map_414006300f0d36585948ac91e43c8494);
+        
+    
+            var icon_35089ed3d2bfc5d42a352a2cd386404c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a76215bef6511ab6388530c553421928 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c5920eca69f98674d8311566fd6a626a = $(`<div id="html_c5920eca69f98674d8311566fd6a626a" style="width: 100.0%; height: 100.0%;">Local da Previsão</div>`)[0];
+                popup_a76215bef6511ab6388530c553421928.setContent(html_c5920eca69f98674d8311566fd6a626a);
+            
+        
+
+        marker_7c10cc4b5f557abcf29fec168b6f9f0a.bindPopup(popup_a76215bef6511ab6388530c553421928)
+        ;
+
+        
+    
+    
+                marker_7c10cc4b5f557abcf29fec168b6f9f0a.setIcon(icon_35089ed3d2bfc5d42a352a2cd386404c);
+            
+    
+            var polygon_9df5d44539ebd4fce4b257dbdaabfdc0 = L.polygon(
+                [[-22.89, -48.29722100208282], [-22.872856160799017, -48.29928547706068], [-22.85256622707051, -48.29022790131672], [-22.835004392675003, -48.29968455629952], [-22.82558391466088, -48.32474052417721], [-22.81233846335519, -48.33904000236174], [-22.816260941274695, -48.37035306921927], [-22.808656378380174, -48.386119361019844], [-22.80317416954825, -48.40332515080778], [-22.799975675349422, -48.42146401204201], [-22.780170001602173, -48.44], [-22.781758059277447, -48.462286990961275], [-22.774790693320558, -48.488663904808334], [-22.782065043307327, -48.511494289522496], [-22.801338864751703, -48.52374091094086], [-22.81233846335519, -48.540959997638254], [-22.83642543786098, -48.53586077634289], [-22.848553354630653, -48.545746708105774], [-22.86178857754445, -48.55287357958728], [-22.875741547724623, -48.55703162204575], [-22.89, -48.582778997917174], [-22.907143839200984, -48.58071452293932], [-22.92743377292949, -48.58977209868328], [-22.944995607324998, -48.58031544370048], [-22.954416085339123, -48.55525947582279], [-22.967661536644812, -48.540959997638254], [-22.963739058725306, -48.509646930780725], [-22.971343621619827, -48.49388063898015], [-22.97682583045175, -48.476674849192214], [-22.98002432465058, -48.45853598795799], [-22.99982999839783, -48.44], [-22.998241940722554, -48.41771300903872], [-23.005209306679443, -48.39133609519166], [-22.997934956692674, -48.3685057104775], [-22.9786611352483, -48.35625908905914], [-22.967661536644812, -48.33904000236174], [-22.94357456213902, -48.3441392236571], [-22.93144664536935, -48.33425329189422], [-22.918211422455553, -48.32712642041272], [-22.90425845227538, -48.32296837795425], [-22.89, -48.29722100208282]],
+                {"bubblingMouseEvents": true, "color": "#2a75b3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2a75b3", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_414006300f0d36585948ac91e43c8494);
+        
+    
+        var popup_151dc1b1eea335230d78968e07892b22 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c84f7589d1a824ce7f52b391702e4c52 = $(`<div id="html_c84f7589d1a824ce7f52b391702e4c52" style="width: 100.0%; height: 100.0%;">Área de Chuva (Open-Meteo) — Total previsto: 22.3 mm</div>`)[0];
+                popup_151dc1b1eea335230d78968e07892b22.setContent(html_c84f7589d1a824ce7f52b391702e4c52);
+            
+        
+
+        polygon_9df5d44539ebd4fce4b257dbdaabfdc0.bindPopup(popup_151dc1b1eea335230d78968e07892b22)
+        ;
+
+        
+    
+    
+            var layer_control_4b392c1f7d06552b564e72ad40acb236_layers = {
+                base_layers : {
+                    "Esri World Dark Gray" : tile_layer_ea3749bc3b33beba88a50375f9c0f2b6,
+                },
+                overlays :  {
+                },
+            };
+            let layer_control_4b392c1f7d06552b564e72ad40acb236 = L.control.layers(
+                layer_control_4b392c1f7d06552b564e72ad40acb236_layers.base_layers,
+                layer_control_4b392c1f7d06552b564e72ad40acb236_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_414006300f0d36585948ac91e43c8494);
+
+        
+</script>
+</html>

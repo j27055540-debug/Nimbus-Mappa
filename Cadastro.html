@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilo.css">
+    <title>Document</title>
+</head>
+<body class="body">
+<div class="container-geral">
+    <div class="container-fundo">
+        <div class="switch-container" id="switchBtn">
+            <div class="slider"></div>
+            <div class="opcao active" data-tab="cadastrar">Cadastro</div>
+            <div class="opcao" data-tab="entrar">Entrar</div>
+        </div>
+    </div>
+    <div class="forms-container">
+        <h2 class="title-form">Crie sua conta</h2>
+    <form action="main.js" id="form-cadastro" method="post">
+        <div class="input-group">
+            <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+        </div>
+        <div class="input-group">
+            <input type="email" id="email" name="email" placeholder="Digite seu email" required>
+        </div>
+        <div class="input-group">
+            <input type="password" id="senha" name="senha" placeholder="Crie sua senha" required>
+        </div>
+        <div class="forms-group">
+            <input type="checkbox" id="terms" name="terms_accepted" value="true" required>
+            <label for="terms">
+                Eu li e aceito os <a href="termos.html" target="_blank">Termos de uso</a> e a <a href="/privacidade" target="_blank">Políticas de privacidae</a>
+            </label>
+        </div>
+        <div class="btn-submit">
+            <button type="submit" class="btn-submit">Cadastrar</button>
+        </div>
+    </form>
+    </div>
+</div>
+    <script src="main.js"></script>
+</body>
+</html>

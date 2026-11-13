@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilo.css">
+    <title>Document</title>
+</head>
+<body class="body">
+<div class="container-geral">
+    <div class="container-fundo">
+        <div class="switch-container right" id="switchBtn">
+            <div class="slider"></div>
+            <div class="opcao" data-tab="cadastrar">Cadastro</div>
+            <div class="opcao active" data-tab="entrar">Login</div>
+        </div>
+    </div>
+    <div class="forms-container">
+          <h2 class="title-form">Entrar</h2>
+    <form action="main.js" id="form-login" method="post">
+        <div class="input-group">
+            <input type="email" id="email" name="email" placeholder="Digite seu email" required>
+        </div>
+        <div class="input-group">
+            <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+        </div>
+        <div class="btn-submit">
+            <button type="submit" class="btn-submit">Logar</button>
+        </div>
+    </form>
+    </div>
+</div>
+    <script src="main.js"></script>
+</body>
+</html>
